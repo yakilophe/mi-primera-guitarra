@@ -1,0 +1,5 @@
+/* Tipografías (Google Fonts, licencia OFL).
+   El service worker las guarda para que el sitio funcione sin conexión.
+   Si prefieres no depender de Google, descarga los .woff2 a /fonts y
+   reemplaza esta línea por reglas @font-face locales (ver README). */
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@600;700;800;900&display=swap');

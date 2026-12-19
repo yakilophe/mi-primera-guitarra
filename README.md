@@ -1,0 +1,86 @@
+# ¡Mi Primera Guitarra! 🎸
+
+Sitio web para que niños de 5 a 12 años aprendan guitarra jugando. Acompaña al manual impreso **"¡Mi Primera Guitarra!"**.
+
+- 30 lecciones cortas en 3 niveles (Principiante, Intermedio, Avanzado)
+- 29 acordes con diagramas que suenan, 6 círculos con reproductor y círculo de quintas
+- 8 escalas en el mástil con tablatura
+- 6 juegos, afinador (de oído y con micrófono), metrónomo y reto del minuto
+- Mis logros: niveles, insignias, retos del manual y calendario de práctica
+- Página para papás: tamaños de guitarra, reglas de oro, privacidad
+
+## Funciona en
+
+Android, iPhone, iPad, Mac y Windows (Chrome, Safari, Edge y Firefox). Se adapta a celular, tablet y computadora, y se puede **agregar a la pantalla de inicio** como app (PWA). Después de la primera visita funciona **sin conexión**.
+
+## Sonido
+
+Todo el sonido se genera en el navegador con **Web Audio API** (algoritmo Karplus-Strong de cuerda pulsada). **No hay archivos de audio que descargar.**
+
+En iPhone/iPad el sonido se activa con el primer toque en la pantalla. Si no se oye nada, revisa el volumen del dispositivo.
+
+## Privacidad (sitio para niños)
+
+Sin anuncios, sin registro, sin correos, sin chat y sin enlaces externos. El progreso se guarda solo en el dispositivo (`localStorage`). El micrófono se usa solo si un adulto activa el afinador, y no se graba nada.
+
+Las tipografías (Chewy y Nunito, licencia libre OFL) se cargan de Google Fonts y quedan guardadas para el modo sin conexión.
+
+## Estructura
+
+```
+index.html              Página única (navegación con #/ruta)
+css/styles.css          Estilos (contornos "dibujados a mano" con filtro SVG)
+css/fonts.css           Tipografías
+js/data.js              Acordes, círculos, escalas, historia
+js/content.js           Lecciones, retos y textos del manual
+js/art.js               Dibujos SVG: personajes, mascota, diagramas, mástil
+js/audio.js             Sintetizador de guitarra
+js/app.js               Pantallas, juegos, afinador, metrónomo, logros
+sw.js                   Modo sin conexión
+manifest.webmanifest    Datos para instalar como app
+icons/                  Íconos de la app
+```
+
+No necesita instalar nada ni compilar: son archivos estáticos.
+
+## Probar en tu computadora
+
+```powershell
+python -m http.server 8765
+```
+
+Luego abre http://localhost:8765
+
+## Publicar gratis en GitHub Pages
+
+1. Crea un repositorio **público** en GitHub llamado `mi-primera-guitarra`.
+2. Sube estos archivos:
+
+   ```powershell
+   git remote add origin https://github.com/TU-USUARIO/mi-primera-guitarra.git
+   git push -u origin main
+   ```
+
+3. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
+4. En 1–2 minutos el sitio queda en:
+
+   **https://TU-USUARIO.github.io/mi-primera-guitarra/**
+
+Esa es la URL que va en el código QR del manual.
+
+## Generar el código QR
+
+Opción sin instalar nada: en Chrome o Edge abre la URL del sitio, toca el ícono de **compartir → Crear código QR** y descárgalo.
+
+Opción con Python:
+
+```powershell
+pip install qrcode[pil]
+python -c "import qrcode; qrcode.make('https://TU-USUARIO.github.io/mi-primera-guitarra/').save('qr-mi-primera-guitarra.png')"
+```
+
+En Word: clic derecho sobre el recuadro del QR → **Cambiar imagen** → elige el PNG.
+
+## Actualizar el sitio
+
+Después de cambiar archivos, sube el número de `VERSION` en `sw.js` (por ejemplo `mpg-v2`) para que los dispositivos descarguen la versión nueva. Luego `git commit` y `git push`.
