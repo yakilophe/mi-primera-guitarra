@@ -2,12 +2,23 @@
 
 Sitio web para que niños de 5 a 12 años aprendan guitarra jugando. Acompaña al manual impreso **"¡Mi Primera Guitarra!"**.
 
+**Sitio:** https://yakilophe.github.io/mi-primera-guitarra/
+
 - 30 lecciones cortas en 3 niveles (Principiante, Intermedio, Avanzado)
 - 29 acordes con diagramas que suenan, 6 círculos con reproductor y círculo de quintas
 - 8 escalas en el mástil con tablatura
 - 6 juegos, afinador (de oído y con micrófono), metrónomo y reto del minuto
 - Mis logros: niveles, insignias, retos del manual y calendario de práctica
 - Página para papás: tamaños de guitarra, reglas de oro, privacidad
+- Conoce a la desarrolladora: quién hizo el sitio y por qué
+
+## Hecho por
+
+**Yakelin Herrada**: estudiante de Ingeniería en Computación en la UAA y de Ingeniería en Ciberseguridad en la UVEG, y pasante en Tecnolochicas. Le encantan la música y la educación con tecnología.
+
+Redes: [Instagram @yaki.zip](https://www.instagram.com/yaki.zip/) · [TikTok @yaki.zip](https://www.tiktok.com/@yaki.zip)
+
+Para cambiar estos datos en el sitio, edita el bloque `dev` al final de `js/content.js`.
 
 ## Funciona en
 
@@ -21,7 +32,9 @@ En iPhone/iPad el sonido se activa con el primer toque en la pantalla. Si no se 
 
 ## Privacidad (sitio para niños)
 
-Sin anuncios, sin registro, sin correos, sin chat y sin enlaces externos. El progreso se guarda solo en el dispositivo (`localStorage`). El micrófono se usa solo si un adulto activa el afinador, y no se graba nada.
+Sin anuncios, sin registro, sin correos y sin chat. Los únicos enlaces externos (las redes sociales de la desarrolladora) están en la página para papás y solo aparecen después de una pregunta para adultos, porque Instagram y TikTok son para mayores de 13 años. El progreso se guarda solo en el dispositivo (`localStorage`). El micrófono se usa solo si un adulto activa el afinador, y no se graba nada.
+
+La desarrolladora aparece como caricatura, nunca con fotos reales.
 
 Las tipografías (Chewy y Nunito, licencia libre OFL) se cargan de Google Fonts y quedan guardadas para el modo sin conexión.
 
@@ -32,8 +45,8 @@ index.html              Página única (navegación con #/ruta)
 css/styles.css          Estilos (contornos "dibujados a mano" con filtro SVG)
 css/fonts.css           Tipografías
 js/data.js              Acordes, círculos, escalas, historia
-js/content.js           Lecciones, retos y textos del manual
-js/art.js               Dibujos SVG: personajes, mascota, diagramas, mástil
+js/content.js           Lecciones, retos, textos del manual y datos de la desarrolladora
+js/art.js               Dibujos SVG: personajes, mascota, caricatura de la desarrolladora, diagramas, mástil
 js/audio.js             Sintetizador de guitarra
 js/app.js               Pantallas, juegos, afinador, metrónomo, logros
 sw.js                   Modo sin conexión
@@ -51,22 +64,13 @@ python -m http.server 8765
 
 Luego abre http://localhost:8765
 
-## Publicar gratis en GitHub Pages
+## Publicado en GitHub Pages
 
-1. Crea un repositorio **público** en GitHub llamado `mi-primera-guitarra`.
-2. Sube estos archivos:
+El sitio se publica desde la rama `main` (carpeta raíz) de este repositorio:
 
-   ```powershell
-   git remote add origin https://github.com/TU-USUARIO/mi-primera-guitarra.git
-   git push -u origin main
-   ```
+**https://yakilophe.github.io/mi-primera-guitarra/**
 
-3. En GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**.
-4. En 1–2 minutos el sitio queda en:
-
-   **https://TU-USUARIO.github.io/mi-primera-guitarra/**
-
-Esa es la URL que va en el código QR del manual.
+Esa es la URL que va en el código QR del manual. Cada `git push` a `main` actualiza el sitio en 1–2 minutos.
 
 ## Generar el código QR
 
@@ -76,11 +80,11 @@ Opción con Python:
 
 ```powershell
 pip install qrcode[pil]
-python -c "import qrcode; qrcode.make('https://TU-USUARIO.github.io/mi-primera-guitarra/').save('qr-mi-primera-guitarra.png')"
+python -c "import qrcode; qrcode.make('https://yakilophe.github.io/mi-primera-guitarra/').save('qr-mi-primera-guitarra.png')"
 ```
 
 En Word: clic derecho sobre el recuadro del QR → **Cambiar imagen** → elige el PNG.
 
 ## Actualizar el sitio
 
-Después de cambiar archivos, sube el número de `VERSION` en `sw.js` (por ejemplo `mpg-v2`) para que los dispositivos descarguen la versión nueva. Luego `git commit` y `git push`.
+Después de cambiar archivos, sube el número de `VERSION` en `sw.js` (por ejemplo de `mpg-v2` a `mpg-v3`) para que los dispositivos descarguen la versión nueva. Luego `git commit` y `git push`.

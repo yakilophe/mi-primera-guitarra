@@ -209,7 +209,8 @@
     ['#/herramientas', 'Afinador y metrónomo', 'Para practicar mejor'],
     ['#/logros', 'Mis logros', 'Insignias y calendario'],
     ['#/historia', 'Historia del rock', 'De los 50 a los 60'],
-    ['#/papas', 'Para papás', 'Guía rápida para adultos']
+    ['#/papas', 'Para papás', 'Guía rápida para adultos'],
+    ['#/desarrolladora', 'Conoce a la desarrolladora', D.dev.first + ', quien hizo este sitio']
   ];
   routes[''] = function () {
     const cols = ['p', 'y', 'r'];
@@ -232,9 +233,13 @@
       <section aria-labelledby="idx">
         ${title('<span id="idx">Índice</span>', { h: 'h2', color: 'yellow' })}
         <nav class="index" aria-label="Índice">
-          ${INDEX.map((x, i) => `<a href="${x[0]}"><span class="num ${cols[i % 3]}">${i + 1}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></a>`).join('')}
+          ${INDEX.map((x, i) => `<a href="${x[0]}"><span class="num ${cols[i % 3]}">${i + 1}</span><span><b>${x[1]}</b><small>${esc(x[2])}</small></span></a>`).join('')}
         </nav>
-      </section>`, 'a');
+      </section>
+      <a class="credit sk sm" href="#/desarrolladora">
+        <span class="credit-av" aria-hidden="true">${A.dev({ head: true })}</span>
+        <span>Hecho por <b>${esc(D.dev.name)}</b><small>Conoce a la desarrolladora</small></span>
+      </a>`, 'a');
   };
 
   /* ======================= APRENDER ======================= */
@@ -1527,8 +1532,12 @@
   };
 
   /* ======================= PARA PAPÁS ======================= */
-  routes.papas = function () {
-    const p = D.parents;
+  routes.papas = function (args) {
+    const p = D.parents, d = D.dev;
+    onMount(root => {
+      gate(root);
+      if (args[0] === 'quien') requestAnimationFrame(() => { const q = $('#quien', root); if (q) q.scrollIntoView({ block: 'start' }); });
+    });
     render(`
       ${title('Para papás y maestros')}
       <div class="two-col">
@@ -1550,7 +1559,87 @@
         <a class="btn white sk small" href="#/leccion/cuida">Cuidado de la guitarra</a>
         <a class="btn white sk small" href="#/leccion/rutina">Rutina por nivel</a>
       </div>
-      <div class="card sk sm" style="margin-top:34px"><span class="tab yellow">Fuentes consultadas</span><ul class="dots small">${p.sources.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`, 'b');
+      <div class="card sk sm" style="margin-top:34px"><span class="tab yellow">Fuentes consultadas</span><ul class="dots small">${p.sources.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>
+      <div class="card sk white who" id="quien"><span class="tab purple">¿Quién hizo este sitio?</span>
+        <div class="who-row">
+          <span class="who-av" aria-hidden="true">${A.dev({ head: true })}</span>
+          <div>
+            <p style="margin-top:0">${esc(d.parents)}</p>
+            <div class="btn-row left"><a class="btn yellow sk small" href="#/desarrolladora">Conoce a ${esc(d.first)}</a></div>
+          </div>
+        </div>
+        <div class="gate" data-gate>
+          <p class="muted" style="margin:0 0 8px"><b>Sus redes sociales, solo para adultos.</b> Instagram y TikTok son para mayores de 13 años, por eso sus enlaces se muestran después de una pregunta.</p>
+          <button class="btn white sk small" type="button" data-gate-start>Ver sus redes</button>
+        </div>
+      </div>`, 'b');
+  };
+
+  /* Pregunta para adultos antes de mostrar enlaces externos (redes sociales). */
+  function gate(root) {
+    const box = $('[data-gate]', root);
+    if (!box) return;
+    const initial = box.innerHTML;
+    let ans = 0;
+    const reset = () => {
+      box.innerHTML = initial;
+      $('[data-gate-start]', box).addEventListener('click', () => { ask(''); $('#gateAns', box).focus(); });
+    };
+    const ask = msg => {
+      const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+      ans = a * b;
+      box.innerHTML = `<p style="margin:0 0 8px"><b>Pregunta para adultos:</b> ${msg || ''}</p>
+        <div class="gate-q"><label for="gateAns">¿Cuánto es ${a} × ${b}?</label>
+          <input id="gateAns" class="gate-in" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">
+          <button class="btn red sk small" type="button" data-gate-ok>Continuar</button>
+          <button class="btn white sk small" type="button" data-gate-no>Cancelar</button></div>
+        <p class="gate-msg" role="status" aria-live="polite"></p>`;
+      const input = $('#gateAns', box);
+      const check = () => {
+        if (parseInt(input.value, 10) === ans) {
+          box.innerHTML = `<p style="margin:0 0 8px"><b>Sus redes sociales</b> (se abren en otra pestaña):</p>
+            <div class="btn-row left">${D.dev.social.map(s => `<a class="btn white sk small" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ${esc(s.handle)}</a>`).join('')}</div>`;
+        } else if (input.value.trim()) {
+          ask('esa no es la respuesta. Intenta con esta.');
+          $('#gateAns', box).focus();
+        }
+      };
+      $('[data-gate-ok]', box).addEventListener('click', check);
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); check(); } });
+      $('[data-gate-no]', box).addEventListener('click', () => { reset(); $('[data-gate-start]', box).focus(); });
+    };
+    reset();
+  }
+
+  /* ======================= LA DESARROLLADORA ======================= */
+  routes.desarrolladora = function () {
+    const d = D.dev;
+    const art = k => k === 'mascot' ? A.mascot({ color: 'yellow', phones: true }) : icon(k);
+    render(`
+      <section class="dev-hero">
+        <div class="dev-figure">
+          <span class="say">${esc(d.say)}</span>
+          <div class="dev-art">${A.dev()}</div>
+        </div>
+        <div class="card sk white tilt-l2 dev-hello">
+          <span class="tab purple">${esc(d.role)}</span>
+          <h1 class="dev-name">¡Hola! Soy ${esc(d.first)}</h1>${A.brush('yellow')}
+          <p class="dev-full">${esc(d.name)}</p>
+          <p>${esc(d.hello)}</p>
+        </div>
+      </section>
+      <ul class="dev-cards">
+        ${d.about.map((a, i) => `<li class="card sk ${i % 2 ? 'white tilt-r flip' : 'tilt-l'}">
+          <span class="tab ${a.color}">${esc(a.tab)}</span>
+          <span class="dev-ico" aria-hidden="true">${art(a.icon)}</span>
+          <p>${esc(a.text)}</p></li>`).join('')}
+      </ul>
+      <div class="card sk sm dev-know"><span class="tab yellow">¿Sabías que…?</span><p>${esc(d.beatles)}</p></div>
+      <div class="section-links">
+        <a class="btn red sk" href="#/historia">Historia del rock${icon('next')}</a>
+        <a class="btn white sk" href="#/aprender">¡A tocar!</a>
+      </div>
+      <p class="muted center">${esc(d.kidsNote)} <a href="#/papas/quien">Ir a Para papás</a></p>`, 'b');
   };
 
   /* ======================= Barra superior y navegación ======================= */

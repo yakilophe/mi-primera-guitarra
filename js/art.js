@@ -426,5 +426,75 @@ window.ART = (function () {
       <text x="50" y="${52 + fs * 0.36}" text-anchor="middle" font-family="Chewy,cursive" font-size="${fs}" fill="#1A1A1A">${label}</text></svg>`;
   }
 
-  return { C, rng, starPath, star, squiggle, dot, drop, bolt, brush, rainbow, decos, kid, mascot, icons, chordSVG, fretboardSVG, guitarParts, hands, noteFigure, historyArt, badge };
+  /* ---------------- La desarrolladora: caricatura de Yakelin ----------------
+     Cabello largo de dos tonos con raya en medio, lentes de aviador rosas,
+     arracadas, playera negra rockera y manos haciendo cuernos de rock. */
+  let devUid = 0;
+  // Mano haciendo "cuernos de rock": índice y meñique arriba, uñas negras, pulgar sobre los dedos doblados.
+  function hornsHand(x, y, skin, mirror) {
+    const finger = (x1, y1, x2, y2) => `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="#1A1A1A" stroke-width="13" stroke-linecap="round"/>
+      <path d="M${x1} ${y1} L${x2} ${y2}" stroke="${skin}" stroke-width="7.5" stroke-linecap="round"/>
+      <ellipse cx="${x2}" cy="${y2 + 0.5}" rx="3.1" ry="3.7" fill="#1A1A1A"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${mirror ? -1 : 1} 1)">
+      ${finger(-9, -6, -13, -34)}${finger(9, -6, 13, -28)}
+      <rect x="-14" y="-11" width="28" height="26" rx="10" fill="${skin}" ${S} stroke-width="3.5"/>
+      <path d="M-6 -10 q3 -7 6 0 q3 -7 6 0" fill="${skin}" ${S} stroke-width="3"/>
+      <path d="M-10 4 Q-1 -3 9 2" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/></g>`;
+  }
+  function dev(o) {
+    o = Object.assign({ head: false, label: 'Caricatura de Yakelin, la desarrolladora, haciendo cuernos de rock' }, o || {});
+    const id = 'dv' + (++devUid);
+    const skin = '#EDB08A', dark = '#3A2219', caramel = '#B5713F', gold = '#D9A43A', shirt = '#262626';
+    const back = 'M34 96 C20 140 22 190 40 214 C70 224 132 224 162 214 C180 190 182 140 168 96 C160 60 136 34 101 34 C66 34 42 60 34 96 Z';
+    const front = 'M101 36 C76 34 50 48 42 80 C36 108 36 150 44 186 C52 168 56 140 58 118 C60 98 70 78 84 66 C92 58 98 48 101 41 Z ' +
+      'M101 36 C126 34 152 48 160 80 C166 108 166 150 158 186 C150 168 146 140 144 118 C142 98 132 78 118 66 C110 58 104 48 101 41 Z';
+    const tips = y => `M0 ${y} Q50 ${y + 14} 100 ${y + 4} T200 ${y + 6} V300 H0 Z`;
+    const eye = x => `<circle cx="${x}" cy="102" r="17" fill="#fff"/><circle cx="${x + 1}" cy="104" r="12.5" fill="#1A1A1A"/><circle cx="${x - 3}" cy="99" r="4.5" fill="#fff"/>`;
+    const lensL = 'M56 92 Q78 85 97 92 Q99 113 87 123 Q70 128 60 115 Q53 103 56 92 Z';
+    const lensR = 'M105 92 Q124 85 146 92 Q149 103 142 115 Q132 128 115 123 Q103 113 105 92 Z';
+    let s = `<svg viewBox="${o.head ? '22 16 158 158' : '0 0 200 300'}" role="img" aria-label="${o.label}">
+      <defs><clipPath id="${id}b"><path d="${back}"/></clipPath><clipPath id="${id}f"><path d="${front}"/></clipPath></defs>
+      <g clip-path="url(#${id}b)"><rect width="200" height="300" fill="${dark}"/><path d="${tips(150)}" fill="${caramel}"/></g>`;
+    if (!o.head) s += `
+      <rect x="74" y="238" width="18" height="42" rx="6" fill="${skin}" ${S} stroke-width="3"/>
+      <rect x="110" y="238" width="18" height="42" rx="6" fill="${skin}" ${S} stroke-width="3"/>
+      <ellipse cx="80" cy="284" rx="18" ry="9" fill="${C.red}" ${S} stroke-width="3"/>
+      <ellipse cx="122" cy="284" rx="18" ry="9" fill="${C.red}" ${S} stroke-width="3"/>
+      <path d="M62 222 L140 222 L142 254 L106 254 L101 240 L96 254 L60 254 Z" fill="${C.purple}" ${S} stroke-width="3.5"/>
+      <path d="M66 150 Q101 140 136 150 L144 228 Q101 238 58 228 Z" fill="${shirt}" ${S} stroke-width="3.5"/>
+      <path d="${starPath(101, 194, 8, 24, 13, 7)}" fill="${C.red}" ${S} stroke-width="2.5"/>
+      <path d="M105 178 L92 197 L100 197 L95 211 L111 190 L103 190 Z" fill="${C.yellow}" ${S} stroke-width="2"/>
+      <path d="M84 150 Q101 170 118 150" fill="none" stroke="${gold}" stroke-width="2.5"/>`;
+    s += `<circle cx="101" cy="94" r="60" fill="${skin}" ${S} stroke-width="3.5"/>
+      <g clip-path="url(#${id}f)"><rect width="200" height="300" fill="${dark}"/><path d="${tips(146)}" fill="${caramel}"/></g>
+      <circle cx="43" cy="138" r="9" fill="none" stroke="#1A1A1A" stroke-width="6"/><circle cx="43" cy="138" r="9" fill="none" stroke="${gold}" stroke-width="3"/>
+      <circle cx="159" cy="138" r="9" fill="none" stroke="#1A1A1A" stroke-width="6"/><circle cx="159" cy="138" r="9" fill="none" stroke="${gold}" stroke-width="3"/>
+      <ellipse cx="68" cy="133" rx="9" ry="6" fill="${C.pink}" opacity=".85"/><ellipse cx="134" cy="133" rx="9" ry="6" fill="${C.pink}" opacity=".85"/>
+      ${eye(78)}${eye(124)}
+      <path d="M66 78 Q78 71 90 77 M112 77 Q124 71 136 78" fill="none" stroke="#1A1A1A" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M99 139 C97 151 103 159 111 157 C118 155 118 145 114 138 Z" fill="#FF7E95" ${S} stroke-width="3"/>
+      <path d="M107 146 Q108 150 109 153" fill="none" stroke="#D9506A" stroke-width="2" stroke-linecap="round"/>
+      <path d="M80 128 Q101 162 122 128 Q101 136 80 128 Z" fill="#1A1A1A" stroke="${C.red}" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M85 131 Q101 137 117 131 L115 137 Q101 142 87 137 Z" fill="#fff"/>
+      <path d="${lensL}" fill="#FF6F9A" fill-opacity=".42" stroke="#1A1A1A" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="${lensR}" fill="#FF6F9A" fill-opacity=".42" stroke="#1A1A1A" stroke-width="6.5" stroke-linejoin="round"/>
+      <path d="${lensL} ${lensR}" fill="none" stroke="${gold}" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M97 95 Q101 91 105 95 M88 88 Q101 84 114 88" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>
+      <path d="M97 95 Q101 91 105 95 M88 88 Q101 84 114 88" fill="none" stroke="${gold}" stroke-width="2" stroke-linecap="round"/>
+      <path d="M56 95 L40 90 M146 95 L162 90" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M62 100 Q65 93 72 92 M111 100 Q114 93 121 92" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>`;
+    const limb = pts => { const d = 'M' + pts.map(p => p.join(' ')).join(' L');
+      return `<path d="${d}" fill="none" stroke="#1A1A1A" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="${d}" fill="none" stroke="${skin}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`; };
+    if (!o.head) s += limb([[70, 164], [30, 186], [20, 140]]) + limb([[132, 164], [172, 186], [182, 140]]) +
+      `<path d="M68 150 L50 160 Q54 173 63 183 L81 172 Z" fill="${shirt}" ${S} stroke-width="3.5"/>
+      <path d="M134 150 L152 160 Q148 173 139 183 L121 172 Z" fill="${shirt}" ${S} stroke-width="3.5"/>` +
+      hornsHand(20, 128, skin, false) + hornsHand(182, 128, skin, true);
+    return s + '</svg>';
+  }
+  icons.laptop = `<svg viewBox="0 0 64 52" aria-hidden="true"><rect x="10" y="4" width="44" height="32" rx="4" fill="#1A1A1A"/><rect x="14" y="8" width="36" height="24" rx="2" fill="${C.purple}"/><path d="M22 15 L17 20 L22 25 M42 15 L47 20 L42 25 M35 13 L29 27" fill="none" stroke="${C.yellow}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 40 H61 L56 48 H8 Z" fill="${C.card}" ${S} stroke-width="3"/></svg>`;
+  icons.bulb = `<svg viewBox="0 0 60 72" aria-hidden="true"><path d="M30 2 V8 M10 10 L14 14 M50 10 L46 14 M3 28 H9 M51 28 H57" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/><path d="M30 14 C17 14 11 24 13 34 C15 42 22 45 22 54 H38 C38 45 45 42 47 34 C49 24 43 14 30 14 Z" fill="${C.yellow}" ${S} stroke-width="3.5"/><path d="M25 52 L26 40 L30 45 L34 40 L35 52" fill="none" stroke="#1A1A1A" stroke-width="2.2"/><path d="M21 54 H39 V62 C39 67 21 67 21 62 Z" fill="${C.purple}" ${S} stroke-width="3.5"/><path d="M22 59 H38" stroke="#1A1A1A" stroke-width="2.2"/></svg>`;
+  icons.musicHeart = `<svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 56 C10 42 3 30 5 19 C7 8 21 4 32 16 C43 4 57 8 59 19 C61 30 54 42 32 56 Z" fill="${C.red}" ${S} stroke-width="3.5"/><path d="M28 40 V18 L42 15 V35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="24" cy="41" rx="5" ry="4" fill="#fff"/><ellipse cx="38" cy="36" rx="5" ry="4" fill="#fff"/></svg>`;
+
+  return { C, rng, starPath, star, squiggle, dot, drop, bolt, brush, rainbow, decos, kid, mascot, dev, icons, chordSVG, fretboardSVG, guitarParts, hands, noteFigure, historyArt, badge };
 })();

@@ -253,5 +253,28 @@
     shapes: [{ id: 'G', name: 'Sol', root: 7, minor: false }, { id: 'C', name: 'Do', root: 0, minor: false }, { id: 'D', name: 'Re', root: 2, minor: false }, { id: 'Em', name: 'Mi menor', root: 4, minor: true }, { id: 'Am', name: 'La menor', root: 9, minor: true }]
   };
 
-  Object.assign(window.DATA, { lessons: L, levelNames, goals, styles, arpeggios, parents, capo });
+  // Presentación de la desarrolladora. Para cambiar tus datos, edita solo este bloque.
+  const dev = {
+    name: 'Yakelin Herrada',
+    first: 'Yakelin',
+    role: 'La desarrolladora',
+    say: '¡A rockear!',
+    hello: 'Yo hice este sitio. Me encanta la música desde chiquita y también la tecnología, así que junté las dos para que aprender guitarra sea un juego.',
+    about: [
+      { tab: 'Estudio', color: 'red', icon: 'laptop', text: 'Ingeniería en Computación en la UAA e Ingeniería en Ciberseguridad en la UVEG.' },
+      { tab: 'Tecnolochicas', color: 'purple', icon: 'bulb', text: 'Soy pasante en Tecnolochicas. Ahí rompemos estereotipos de género, porque las niñas y los niños pueden ser lo que quieran: ¡ingenieras, rockeros o las dos cosas!' },
+      { tab: 'Me encanta', color: 'yellow', icon: 'musicHeart', text: 'La música (¡desde chiquita!), The Beatles y enseñar y aprender con tecnología.' },
+      { tab: 'Mi idea', color: 'red', icon: 'mascot', text: 'Que niñas y niños aprendan guitarra jugando, en su celular, tablet o computadora, sin anuncios y sin presión.' }
+    ],
+    beatles: 'Me encantan The Beatles: en los años 60 fueron la banda más famosa del mundo. ¡Búscalos en la Historia del rock!',
+    kidsNote: '¿Eres un adulto? En «Para papás» puedes conocer más del trabajo de Yakelin.',
+    parents: 'Lo hizo Yakelin Herrada, estudiante de Ingeniería en Computación en la UAA y de Ingeniería en Ciberseguridad en la UVEG, y pasante en Tecnolochicas. Le encantan la música y la educación con tecnología.',
+    // Instagram y TikTok son para mayores de 13 años: solo se abren tras una pregunta para adultos (página Para papás).
+    social: [
+      { name: 'Instagram', handle: '@yaki.zip', url: 'https://www.instagram.com/yaki.zip/' },
+      { name: 'TikTok', handle: '@yaki.zip', url: 'https://www.tiktok.com/@yaki.zip' }
+    ]
+  };
+
+  Object.assign(window.DATA, { lessons: L, levelNames, goals, styles, arpeggios, parents, capo, dev });
 })();

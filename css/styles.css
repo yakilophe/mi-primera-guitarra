@@ -526,3 +526,41 @@ ul.dots.small { font-size: 15px; }
 .stars { display: inline-flex; gap: 2px; vertical-align: -0.1em; }
 .stars svg { width: .75em; height: .75em; }
 .level-box .mascot-wrap { width: 160px; margin: 0 auto; }
+
+/* ---------- La desarrolladora ---------- */
+.btn-row.left { justify-content: flex-start; }
+.credit { display: flex; align-items: center; gap: 14px; max-width: 520px; margin: 40px auto 10px; padding: 10px 20px 10px 12px; min-height: 76px; text-decoration: none; --sk-bg: var(--white); transform: rotate(-.8deg); transition: transform .15s; }
+.credit:hover, .credit:focus-visible { transform: rotate(0) scale(1.03); }
+.credit-av { width: 64px; flex: none; }
+.credit-av svg, .who-av svg, .dev-ico svg { display: block; width: 100%; height: auto; }
+.credit b { font-size: 19px; }
+.credit small { display: block; font-weight: 800; font-size: 15px; opacity: .75; }
+.dev-hero { display: grid; gap: 14px; align-items: center; }
+.dev-figure { width: min(250px, 68vw); margin: 0 auto; text-align: center; }
+.dev-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dev-hello { margin-top: 10px; }
+.dev-name { font-size: clamp(36px, 8.5vw, 60px); margin: 4px 0 0; }
+.dev-hello .brush { margin-left: 0; }
+.dev-full { margin: 8px 0 0; font-weight: 900; font-size: 20px; color: var(--purple); }
+@media (min-width: 760px) { .dev-hero { grid-template-columns: 280px minmax(0, 1fr); gap: 30px; } .dev-figure { width: 100%; } }
+.dev-cards { list-style: none; padding: 0; margin: 30px auto 0; max-width: 940px; display: grid; gap: 34px; }
+.dev-cards > li { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.dev-cards > li.flip { flex-direction: row-reverse; }
+.dev-cards p { margin: 0; flex: 1; min-width: 0; }
+.dev-ico { width: 70px; flex: none; }
+@media (min-width: 860px) {
+  .dev-cards { max-width: 860px; gap: 30px; }
+  .dev-cards > li { width: 78%; }
+  .dev-cards > li:nth-child(even) { margin-left: auto; }
+}
+.dev-know { --sk-bg: #FFF3C4; max-width: 760px; margin: 44px auto 0; }
+.dev-know p { margin: 4px 0 0; }
+.who { margin-top: 40px; scroll-margin-top: 110px; }
+.who-row { display: flex; gap: 16px; align-items: flex-start; }
+.who-av { width: 92px; flex: none; }
+@media (max-width: 420px) { .who-av { width: 66px; } }
+.gate { margin-top: 16px; padding: 12px 14px; border: 3px dashed var(--ink); border-radius: 16px 12px 18px 10px; background: var(--card); }
+.gate-q { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.gate-q label { font-weight: 900; font-size: 20px; }
+.gate-in { width: 96px; min-height: 56px; font: inherit; font-size: 24px; font-weight: 900; text-align: center; border: 3px solid var(--ink); border-radius: 14px 10px 16px 9px; background: var(--white); }
+.gate-msg:empty { display: none; }
