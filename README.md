@@ -72,18 +72,23 @@ El sitio se publica desde la rama `main` (carpeta raíz) de este repositorio:
 
 Esa es la URL que va en el código QR del manual. Cada `git push` a `main` actualiza el sitio en 1–2 minutos.
 
-## Generar el código QR
+## Código QR
 
-Opción sin instalar nada: en Chrome o Edge abre la URL del sitio, toca el ícono de **compartir → Crear código QR** y descárgalo.
+Ya está listo en la carpeta `qr/` y lleva a **https://yakilophe.github.io/mi-primera-guitarra/**:
 
-Opción con Python:
+- `qr/qr-mi-primera-guitarra.png`: 1080 × 1080 px a 600 ppp (mide unos 4.6 cm al insertarlo en Word).
+- `qr/qr-mi-primera-guitarra.svg`: vectorial, se ve nítido a cualquier tamaño.
+
+Tiene corrección de errores nivel Q, así que se puede leer aunque el papel se manche un poco. Al imprimirlo, déjalo de al menos 2.5 cm por lado y conserva el margen blanco alrededor.
+
+En Word: clic derecho sobre el recuadro del QR → **Cambiar imagen** → elige el PNG.
+
+Para volver a generarlo:
 
 ```powershell
 pip install qrcode[pil]
-python -c "import qrcode; qrcode.make('https://yakilophe.github.io/mi-primera-guitarra/').save('qr-mi-primera-guitarra.png')"
+python -c "import qrcode; q = qrcode.QRCode(error_correction=qrcode.constants.ERROR_CORRECT_Q, box_size=24, border=4); q.add_data('https://yakilophe.github.io/mi-primera-guitarra/'); q.make_image().save('qr-mi-primera-guitarra.png')"
 ```
-
-En Word: clic derecho sobre el recuadro del QR → **Cambiar imagen** → elige el PNG.
 
 ## Actualizar el sitio
 
