@@ -408,6 +408,17 @@ window.ART = (function () {
     return `<ellipse cx="18" cy="70" rx="15" ry="11" transform="rotate(-20 18 70)" fill="${col}" ${S} stroke-width="3"/><path d="M31 66 V10 C40 16 52 18 52 34" fill="none" stroke="#1A1A1A" stroke-width="5" stroke-linecap="round"/>`;
   }
 
+  /* ---------------- Rasgueos: flechas y marcas ----------------
+     d = abajo (flecha roja), u = arriba (flecha morada), b = bajo, x = chasquido, '' = aire */
+  function strumMark(k) {
+    const box = inner => `<svg viewBox="0 0 60 80" aria-hidden="true" focusable="false">${inner}</svg>`;
+    if (k === 'd') return box(`<path d="M23 7 L37 6 L36 44 L49 45 L30 74 L11 43 L24 44 Z" fill="${C.red}" ${S} stroke-width="4"/>`);
+    if (k === 'u') return box(`<path d="M24 73 L36 74 L37 36 L49 35 L30 6 L11 37 L23 36 Z" fill="${C.purple}" ${S} stroke-width="4"/>`);
+    if (k === 'b') return box(`<circle cx="30" cy="40" r="21" fill="${C.yellow}" ${S} stroke-width="4"/><text x="30" y="50" text-anchor="middle" font-family="Chewy,cursive" font-size="28" fill="#1A1A1A">B</text>`);
+    if (k === 'x') return box(`<path d="M15 25 L45 55 M45 25 L15 55" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round"/>`);
+    return box(`<circle cx="30" cy="40" r="5.5" fill="#1A1A1A"/>`);
+  }
+
   /* ---------------- Insignias ---------------- */
   function badge(kind, label, color) {
     const col = C[color] || color;
@@ -418,7 +429,8 @@ window.ART = (function () {
       circle: `<path d="M50 4 L90 20 V54 C90 76 70 92 50 98 C30 92 10 76 10 54 V20 Z" fill="${col}" ${S} stroke-width="4"/>`,
       scale: `<path d="M50 4 L90 27 V73 L50 96 L10 73 V27 Z" fill="${col}" ${S} stroke-width="4"/>`,
       game: `<path d="M50 6 C78 6 94 20 92 42 C90 66 66 88 50 98 C34 88 10 66 8 42 C6 20 22 6 50 6 Z" fill="${col}" ${S} stroke-width="4"/>`,
-      streak: `<path d="${starPath(50, 50, 5, 48, 22, 9)}" fill="${col}" ${S} stroke-width="4"/>`
+      streak: `<path d="${starPath(50, 50, 5, 48, 22, 9)}" fill="${col}" ${S} stroke-width="4"/>`,
+      strum: `<rect x="10" y="10" width="80" height="80" rx="20" transform="rotate(-8 50 50)" fill="${col}" ${S} stroke-width="4"/>`
     };
     const fs = label.length > 3 ? 15 : label.length > 2 ? 19 : 26;
     return `<svg viewBox="0 0 100 100" aria-hidden="true">${shapes[kind] || shapes.chord}
@@ -496,5 +508,5 @@ window.ART = (function () {
   icons.bulb = `<svg viewBox="0 0 60 72" aria-hidden="true"><path d="M30 2 V8 M10 10 L14 14 M50 10 L46 14 M3 28 H9 M51 28 H57" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/><path d="M30 14 C17 14 11 24 13 34 C15 42 22 45 22 54 H38 C38 45 45 42 47 34 C49 24 43 14 30 14 Z" fill="${C.yellow}" ${S} stroke-width="3.5"/><path d="M25 52 L26 40 L30 45 L34 40 L35 52" fill="none" stroke="#1A1A1A" stroke-width="2.2"/><path d="M21 54 H39 V62 C39 67 21 67 21 62 Z" fill="${C.purple}" ${S} stroke-width="3.5"/><path d="M22 59 H38" stroke="#1A1A1A" stroke-width="2.2"/></svg>`;
   icons.musicHeart = `<svg viewBox="0 0 64 60" aria-hidden="true"><path d="M32 56 C10 42 3 30 5 19 C7 8 21 4 32 16 C43 4 57 8 59 19 C61 30 54 42 32 56 Z" fill="${C.red}" ${S} stroke-width="3.5"/><path d="M28 40 V18 L42 15 V35" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="24" cy="41" rx="5" ry="4" fill="#fff"/><ellipse cx="38" cy="36" rx="5" ry="4" fill="#fff"/></svg>`;
 
-  return { C, rng, starPath, star, squiggle, dot, drop, bolt, brush, rainbow, decos, kid, mascot, dev, icons, chordSVG, fretboardSVG, guitarParts, hands, noteFigure, historyArt, badge };
+  return { C, rng, starPath, star, squiggle, dot, drop, bolt, brush, rainbow, decos, kid, mascot, dev, icons, chordSVG, fretboardSVG, guitarParts, hands, noteFigure, historyArt, badge, strumMark };
 })();

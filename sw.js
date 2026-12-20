@@ -1,6 +1,6 @@
 /* Service worker: guarda el sitio para que funcione sin conexión.
    Si cambias archivos, sube el número de VERSION para que se actualice. */
-const VERSION = 'mpg-v2';
+const VERSION = 'mpg-v3';
 const APP = [
   './', './index.html', './manifest.webmanifest',
   './css/fonts.css', './css/styles.css',

@@ -15,7 +15,7 @@
 
   /* ======================= Progreso (solo en este dispositivo) ======================= */
   const KEY = 'mpg-progreso-v1';
-  const blank = () => ({ nick: '', lessons: {}, chords: {}, circles: {}, scales: {}, games: {}, goals: {}, days: [], best: {}, party: '', en: false });
+  const blank = () => ({ nick: '', lessons: {}, chords: {}, circles: {}, scales: {}, games: {}, goals: {}, strums: {}, days: [], best: {}, party: '', en: false });
   let P = blank();
   try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(blank(), JSON.parse(raw)); } catch (e) { /* modo privado */ }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
@@ -42,7 +42,7 @@
   }
   function points() {
     const n = o => Object.keys(o).filter(k => o[k]).length;
-    return n(P.lessons) + n(P.chords) + 2 * (n(P.circles) + n(P.scales) + n(P.games) + n(P.goals));
+    return n(P.lessons) + n(P.chords) + 2 * (n(P.circles) + n(P.scales) + n(P.games) + n(P.goals) + n(P.strums));
   }
   const LEVELS = [
     { name: 'Aprendiz', min: 0, stars: 1 }, { name: 'Músico', min: 15, stars: 2 },
@@ -190,7 +190,7 @@
     r(parts.slice(1));
     const top = parts[0] || '';
     $$('.bottomnav a').forEach(a => {
-      const on = a.dataset.nav === top || (top === 'leccion' && a.dataset.nav === 'aprender') || (top === 'circulos' && a.dataset.nav === 'acordes');
+      const on = a.dataset.nav === top || (top === 'leccion' && a.dataset.nav === 'aprender') || ((top === 'circulos' || top === 'rasgueos') && a.dataset.nav === 'acordes');
       a.classList.toggle('on', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
@@ -203,6 +203,7 @@
   const INDEX = [
     ['#/aprender', 'Aprender', 'Lecciones cortitas en 3 niveles'],
     ['#/acordes', 'Acordes', 'Tócalos y escúchalos'],
+    ['#/rasgueos', 'Rasgueos', 'Ritmos con flechas que suenan'],
     ['#/circulos', 'Los círculos', '4 acordes, miles de canciones'],
     ['#/escalas', 'Escalas', 'Del calentamiento al solo de rock'],
     ['#/jugar', 'Jugar', 'Oído, ritmo y notas'],
@@ -418,9 +419,10 @@
     opts = opts || {};
     steps.forEach((s, k) => {
       const t = when + k * step;
-      if (s === 'd') SND.strum(frets, { when: t, dir: 'down', damp: opts.damp, gap: opts.damp ? 0.012 : 0.028 });
-      if (s === 'u') SND.strum(frets, { when: t, dir: 'up', damp: opts.damp, gap: 0.022 });
+      if (s === 'd') SND.strum(frets, { when: t, dir: 'down', damp: opts.damp, gap: opts.damp ? 0.012 : 0.028, dur: opts.dur });
+      if (s === 'u') SND.strum(frets, { when: t, dir: 'up', damp: opts.damp, gap: 0.022, dur: opts.dur });
       if (s === 'b') { const i = bassOf(frets); SND.pluck(OPEN[i] + frets[i], { when: t, vel: 0.75 }); }
+      if (s === 'x') SND.chuck(frets, t);
     });
   }
   WIDGETS.strumlevels = {
@@ -883,8 +885,172 @@
         ${[1, 2, 3, 4].map(f => `<span><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="11" fill="${['', '#7B5CE0', '#E8473B', '#FFC914', '#fff'][f]}" stroke="#1A1A1A" stroke-width="2.5"/><text x="15" y="20" text-anchor="middle" fill="${f < 3 ? '#fff' : '#1A1A1A'}" font-family="Chewy" font-size="15">${f}</text></svg>dedo ${f}</span>`).join('')}
       </div>
       <div class="chord-grid">${list.map(c => chordCard(c)).join('')}</div>
-      <div class="section-links"><a class="btn red sk" href="#/circulos">Los círculos${icon('next')}</a><a class="btn white sk" href="#/leccion/diagrama">¿Cómo se lee?</a></div>`, 'c');
+      <div class="section-links"><a class="btn red sk" href="#/circulos">Los círculos${icon('next')}</a><a class="btn yellow sk" href="#/rasgueos">Rasgueos</a><a class="btn white sk" href="#/leccion/diagrama">¿Cómo se lee?</a></div>`, 'c');
     $$('[data-l]').forEach(b => b.addEventListener('click', () => { chordLvl = +b.dataset.l; routes.acordes(); }));
+  };
+
+  /* ======================= RASGUEOS ======================= */
+  const STRUM_WORD = { d: 'abajo', u: 'arriba', b: 'bajo', x: 'chasquido', '': 'aire' };
+  const STRUM_SYM = { d: '↓', u: '↑', b: 'B', x: '✕', '': '·' };
+  const STRUM_SETS = [['Em', 'Mi menor', ['Em']], ['C', 'Do', ['C']], ['G', 'Sol', ['G']], ['EmC', 'Mi menor y Do', ['Em', 'C']], ['sol', 'Círculo de Sol', ['G', 'Em', 'C', 'D7']]];
+  const STRUM_BPM = { lento: 60, normal: 80, rapido: 100 };
+  const STRUM_GROUPS = [[1, 'Para empezar'], [2, 'Con estilo'], [3, 'Para rockear']];
+  let strumId = 'marcha', strumSet = 'Em', strumSpeed = 'lento', strumClick = 'si';
+  const strumCount = k => (k % 2 ? 'y' : String(k / 2 + 1));
+  const strumOpts = s => ({ damp: s.damp, dur: s.short ? 0.12 : undefined });
+  // "↓ ↓↑ ↓ ↓↑": un grupo por tiempo
+  function strumShort(s) {
+    const out = [];
+    for (let k = 0; k < s.steps.length; k += 2) out.push(STRUM_SYM[s.steps[k]] + (s.steps[k + 1] ? STRUM_SYM[s.steps[k + 1]] : ''));
+    return out.join(' ');
+  }
+  function strumPlayerHtml(s) {
+    const beats = [];
+    for (let k = 0; k < s.steps.length; k += 2) beats.push([k, k + 1]);
+    return `<span class="tab ${['yellow', 'purple', 'red'][s.lvl - 1]}">${STRUM_GROUPS[s.lvl - 1][1]}</span>
+      <h2 class="strum-name" tabindex="-1">${esc(s.name)}</h2>
+      <p class="strum-like">${stars(s.lvl)} Suena a ${esc(s.like)}</p>
+      <div class="strum-row" style="--beats:${beats.length}" aria-hidden="true">
+        ${beats.map(b => `<div class="strum-beat sk sm">${b.map(k => `<div class="strum-cell${k % 2 ? ' off' : ''}">${A.strumMark(s.steps[k])}<span class="cnt">${strumCount(k)}</span></div>`).join('')}</div>`).join('')}
+      </div>
+      <p class="sr-only">Patrón: ${s.steps.map((st, k) => strumCount(k) + ', ' + STRUM_WORD[st]).join('; ')}.</p>
+      <p class="strum-say">${esc(s.say)}</p>
+      <p class="strum-tip">${esc(s.tip)}</p>
+      ${seg('Acordes', STRUM_SETS.map(x => [x[0], x[1]]), strumSet)}
+      ${seg('Velocidad', [['lento', 'Lento'], ['normal', 'Normal'], ['rapido', 'Rápido']], strumSpeed)}
+      ${seg('Metrónomo', [['si', 'Sí'], ['no', 'No']], strumClick)}
+      <p class="strum-now" data-now></p>
+      <div class="btn-row"><button class="btn red sk" data-play>${icon('playTri')}Tocar</button>
+        <button class="btn green sk" data-sgot aria-pressed="${!!P.strums[s.id]}">${icon('check')}¡Me sale!</button></div>`;
+  }
+  function mountStrumPlayer(card, s, onGot) {
+    let stop = null;
+    const btn = $('[data-play]', card), now = $('[data-now]', card), cells = $$('.strum-cell', card);
+    const setBtn = on => { btn.innerHTML = on ? icon('stop') + 'Parar' : icon('playTri') + 'Tocar'; };
+    btn.addEventListener('click', () => {
+      if (stop) { stop(); return; }
+      stopAll();
+      const len = s.steps.length;
+      stop = clock(() => 60 / STRUM_BPM[strumSpeed] / 2, (n, when) => {
+        if (n < len) { // un compás para contar antes de empezar
+          if (n % 2 === 0) {
+            const b = n / 2 + 1;
+            SND.click(when, b === 1);
+            stop.at(when, () => { now.textContent = '¡Prepárate! ' + Array.from({ length: b }, (_, i) => i + 1).join(' · '); });
+          }
+          return;
+        }
+        const m = n - len, k = m % len;
+        const set = STRUM_SETS.find(x => x[0] === strumSet)[2];
+        const ch = D.chordById[set[Math.floor(m / len) % set.length]];
+        if (strumClick === 'si' && k % 2 === 0) SND.click(when, k === 0);
+        playSteps(ch.frets, [s.steps[k]], when, 0, strumOpts(s));
+        stop.at(when, () => {
+          cells.forEach((c, i) => c.classList.toggle('now', i === k));
+          if (k === 0) now.innerHTML = 'Acorde: <b>' + esc(chordName(ch)) + '</b>';
+        });
+        if (m === len * 4) practiced();
+      }, () => { stop = null; setBtn(false); cells.forEach(c => c.classList.remove('now')); now.textContent = ''; });
+      setBtn(true);
+    });
+    const got = $('[data-sgot]', card);
+    got.addEventListener('click', () => {
+      award('strums', s.id, '¡Insignia de ' + s.name + '!');
+      got.setAttribute('aria-pressed', 'true');
+      if (onGot) onGot();
+    });
+    bindSeg(card, 'Acordes', v => { strumSet = v; });
+    bindSeg(card, 'Velocidad', v => { strumSpeed = v; });
+    bindSeg(card, 'Metrónomo', v => { strumClick = v; });
+  }
+  function strumPicksHtml() {
+    return STRUM_GROUPS.map(([lvl, name]) => `<h3 class="strum-group">${stars(lvl)} ${name}</h3>
+      <div class="strum-picks">${D.strums.filter(s => s.lvl === lvl).map(s => `<button class="strum-pick sk sm" data-pick="${s.id}" aria-pressed="${s.id === strumId}">
+        <b>${esc(s.name)}</b><span class="strum-mini" aria-hidden="true">${strumShort(s)}</span><small>Suena a ${esc(s.like)}</small>
+        ${P.strums[s.id] ? `<span class="done-mark" aria-hidden="true">${A.star('yellow', { seed: D.strums.indexOf(s) + 3, points: 8 })}</span><span class="sr-only"> (ya te sale)</span>` : ''}</button>`).join('')}</div>`).join('');
+  }
+  // Reto de oído: suena un rasgueo y hay que adivinar cuál es
+  function mountStrumQuiz(box) {
+    let secret = null, hits = 0, run = 0, wait = false;
+    const opts = $('[data-opts]', box), fb = $('[data-fb]', box);
+    const listen = () => {
+      stopAll();
+      const s = secret, len = s.steps.length, fr = D.chordById.G.frets;
+      clock(() => 60 / 84 / 2, (n, when) => {
+        if (n >= len * 2) return false;
+        playSteps(fr, [s.steps[n % len]], when, 0, strumOpts(s));
+      });
+    };
+    const round = () => {
+      const pool = shuffle(D.strums).slice(0, 3);
+      secret = pool[0];
+      opts.innerHTML = shuffle(pool).map(o => `<button class="btn white sk small" data-o="${o.id}"><span>${esc(o.name)}</span><span class="strum-mini" aria-hidden="true">${strumShort(o)}</span></button>`).join('');
+      fb.textContent = ''; fb.className = 'feedback center';
+    };
+    $('[data-listen]', box).addEventListener('click', listen);
+    opts.addEventListener('click', e => {
+      const b = e.target.closest('[data-o]');
+      if (!b || wait || b.disabled) return;
+      if (b.dataset.o === secret.id) {
+        hits++; run++;
+        SND.chime(true);
+        fb.textContent = pick(PRAISE); fb.className = 'feedback center ok';
+        if (hits === 5) award('strums', 'oido', '¡Insignia de oído para rasgueos!');
+        wait = true;
+        setTimeout(() => { wait = false; if (box.isConnected) { round(); listen(); } }, 1500);
+      } else {
+        run = 0;
+        SND.chime(false);
+        fb.textContent = pick(TRY); fb.className = 'feedback center try';
+        b.disabled = true;
+      }
+      $('[data-qh]', box).textContent = hits;
+      $('[data-qs]', box).textContent = run;
+    });
+    round();
+  }
+  routes.rasgueos = function (args) {
+    if (args[0] && D.strums.some(s => s.id === args[0])) strumId = args[0];
+    const s0 = D.strums.find(s => s.id === strumId) || D.strums[0];
+    const legend = [['d', 'Abajo'], ['u', 'Arriba'], ['b', 'Solo el bajo'], ['x', 'Chasquido'], ['', 'Aire: la mano pasa sin tocar']];
+    render(`
+      ${title('Rasgueos')}
+      <p class="lead">Elige un rasgueo, escúchalo y tócalo con tu guitarra. Las flechas se iluminan para que sepas qué hace tu mano.</p>
+      <ul class="strum-legend" aria-label="Así se leen los rasgueos">${legend.map(([k, t]) => `<li>${A.strumMark(k)}<span>${t}</span></li>`).join('')}</ul>
+      <div class="card sk white strum-player" id="strumPlayer">${strumPlayerHtml(s0)}</div>
+      <section aria-labelledby="pickTtl" style="margin-top:44px">
+        ${title('<span id="pickTtl">Elige tu rasgueo</span>', { h: 'h2', color: 'red' })}
+        <div id="strumPicks">${strumPicksHtml()}</div>
+      </section>
+      ${tip({ k: 'tip', title: 'Cómo se rasguea', text: 'Hacia abajo, de la cuerda gruesa a la delgada, como acariciando a un gato. Hacia arriba, de regreso y suavecito: basta con las cuerdas delgadas. Mueve la muñeca relajada, como si te sacudieras agua de la mano.' })}
+      ${tip({ k: 'tip', title: 'Truco del péndulo', text: 'Tu mano sube y baja siempre, como el péndulo de un reloj, aunque no toque. En los puntitos de aire la mano pasa sin tocar. Así nunca pierdes el ritmo.' })}
+      ${tip({ k: 'game', title: 'El tren', text: 'Empieza en Lento, sube a Normal y luego a Rápido, y regresa a Lento: ¡como un tren que sale, viaja y llega a la estación!' })}
+      <div class="card sk strum-quiz" id="strumQuiz"><span class="tab purple">Reto de oído</span>
+        <h2 class="strum-quiz-ttl">¿Cuál rasgueo suena?</h2>
+        <p>Escucha y elige el que suena. Con 5 aciertos ganas una insignia.</p>
+        <div class="score"><span>Aciertos: <b data-qh>0</b></span><span>Racha: <b data-qs>0</b></span></div>
+        <div class="btn-row"><button class="btn red sk" data-listen>${icon('speaker')}Escuchar</button></div>
+        <div class="btn-row strum-opts" data-opts></div>
+        <p class="feedback center" data-fb aria-live="polite"></p>
+      </div>
+      <div class="section-links"><a class="btn yellow sk" href="#/leccion/ritmo">Lección de ritmo</a><a class="btn white sk" href="#/herramientas">Metrónomo</a><a class="btn red sk" href="#/circulos">Los círculos${icon('next')}</a></div>`, 'b');
+    const player = $('#strumPlayer'), picks = $('#strumPicks');
+    const refreshPicks = () => { picks.innerHTML = strumPicksHtml(); };
+    mountStrumPlayer(player, s0, refreshPicks);
+    picks.addEventListener('click', e => {
+      const b = e.target.closest('[data-pick]');
+      if (!b) return;
+      stopAll();
+      strumId = b.dataset.pick;
+      const s = D.strums.find(x => x.id === strumId);
+      try { history.replaceState(null, '', '#/rasgueos/' + s.id); } catch (err) { /* sin historial */ }
+      player.innerHTML = strumPlayerHtml(s);
+      mountStrumPlayer(player, s, refreshPicks);
+      $$('[data-pick]', picks).forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pick === s.id)));
+      player.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+      $('.strum-name', player).focus({ preventScroll: true });
+    });
+    mountStrumQuiz($('#strumQuiz'));
   };
 
   /* ======================= CÍRCULOS ======================= */
@@ -1501,6 +1667,7 @@
       <div class="card sk" style="margin-top:34px"><span class="tab yellow">Mis insignias</span>
         ${sec('Lecciones', D.lessons.map((l, i) => bd(P.lessons[l.id], 'lesson', String(i + 1), cols[i % 3], l.title)))}
         ${sec('Acordes', D.chords.map((c, i) => bd(P.chords[c.id], 'chord', c.en, cols[c.lvl % 3], chordName(c))))}
+        ${sec('Rasgueos', D.strums.map((s, i) => bd(P.strums[s.id], 'strum', String(i + 1), cols[i % 3], s.name)).concat(bd(P.strums.oido, 'strum', '?', 'red', 'Reto de oído')))}
         ${sec('Círculos', D.circles.map((c, i) => bd(P.circles[c.id], 'circle', c.id, cols[i % 3], c.name)))}
         ${sec('Escalas', D.scales.map((s, i) => bd(P.scales[s.id], 'scale', String(i + 1), cols[(i + 1) % 3], s.short)))}
         ${sec('Juegos', GAMES.map((g, i) => bd(P.games[g.id], 'game', String(i + 1), cols[(i + 2) % 3], g.name)))}

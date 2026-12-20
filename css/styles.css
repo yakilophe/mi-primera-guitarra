@@ -564,3 +564,42 @@ ul.dots.small { font-size: 15px; }
 .gate-q label { font-weight: 900; font-size: 20px; }
 .gate-in { width: 96px; min-height: 56px; font: inherit; font-size: 24px; font-weight: 900; text-align: center; border: 3px solid var(--ink); border-radius: 14px 10px 16px 9px; background: var(--white); }
 .gate-msg:empty { display: none; }
+
+/* ---------- Rasgueos ---------- */
+.strum-legend { list-style: none; padding: 0; margin: 0 auto 6px; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; }
+.strum-legend li { display: flex; align-items: center; gap: 6px; font-weight: 800; font-size: 16px; }
+.strum-legend svg { width: 24px; height: 32px; flex: none; }
+.strum-player { max-width: 780px; margin: 38px auto 0; text-align: center; scroll-margin-top: 110px; }
+.strum-name { font-size: clamp(32px, 7vw, 48px); }
+.strum-name:focus { outline: none; }
+.strum-like { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 0; }
+.strum-like .stars, .strum-group .stars { display: inline-flex; }
+.strum-like .stars svg { width: 20px; height: 20px; }
+.strum-row { display: grid; grid-template-columns: repeat(var(--beats, 4), minmax(0, 1fr)); gap: 8px; max-width: 640px; margin: 18px auto 12px; }
+.strum-beat { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 6px 4px 4px; --sk-bg: var(--white); --sk-r: 16px 12px 18px 10px; }
+.strum-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0 3px; border-radius: 10px; transition: background-color .08s, transform .08s; }
+.strum-cell svg { display: block; width: 100%; max-width: 44px; height: auto; aspect-ratio: 3 / 4; }
+.strum-cell .cnt { font-family: var(--title); font-size: 21px; line-height: 1; }
+.strum-cell.off .cnt { font-size: 17px; color: #555C6E; }
+.strum-cell.now { background: var(--yellow); transform: scale(1.1); }
+.strum-cell.now .cnt { color: var(--ink); }
+.strum-say { font-family: var(--title); font-size: clamp(22px, 5.5vw, 30px); line-height: 1.15; margin: 4px 0 6px; }
+.strum-tip { max-width: 600px; margin: 0 auto 10px; }
+.strum-player .seg { margin-top: 10px; }
+.strum-now { font-family: var(--title); font-size: 24px; min-height: 32px; margin: 14px 0 0; }
+.strum-now b { font-weight: 400; color: var(--purple); }
+.strum-group { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 24px; margin: 26px 0 14px; }
+.strum-group .stars svg { width: 22px; height: 22px; }
+.strum-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 16px; }
+.strum-pick { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 14px 52px 14px 18px; text-align: left; cursor: pointer; --sk-bg: var(--white); transition: transform .12s ease; }
+.strum-pick[aria-pressed="true"] { --sk-bg: var(--yellow); }
+.strum-pick b { font-family: var(--title); font-weight: 400; font-size: 22px; text-transform: uppercase; letter-spacing: .02em; }
+.strum-pick small { font-size: 15px; }
+.strum-mini { font-weight: 900; font-size: 22px; letter-spacing: .06em; white-space: nowrap; }
+.strum-pick .done-mark { position: absolute; top: 10px; right: 10px; width: 34px; height: 34px; }
+@media (hover: hover) { .strum-pick:hover { transform: scale(1.03) rotate(-1deg); } }
+.strum-quiz { max-width: 780px; margin: 44px auto 0; text-align: center; }
+.strum-quiz-ttl { font-size: clamp(26px, 6vw, 34px); }
+.strum-opts .btn { flex-direction: column; gap: 2px; line-height: 1.1; }
+.strum-opts .strum-mini { font-family: var(--body); font-size: 18px; text-transform: none; letter-spacing: .04em; }
+@media (prefers-reduced-motion: reduce) { .strum-cell, .strum-cell.now, .strum-pick, .strum-pick:hover { transition: none; transform: none; } }

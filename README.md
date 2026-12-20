@@ -6,6 +6,7 @@ Sitio web para que niños de 5 a 12 años aprendan guitarra jugando. Acompaña a
 
 - 30 lecciones cortas en 3 niveles (Principiante, Intermedio, Avanzado)
 - 29 acordes con diagramas que suenan, 6 círculos con reproductor y círculo de quintas
+- 10 rasgueos con flechas que se iluminan al sonar (de la marcha al reggae), con cuenta de entrada, metrónomo, cambio de acordes y un reto de oído
 - 8 escalas en el mástil con tablatura
 - 6 juegos, afinador (de oído y con micrófono), metrónomo y reto del minuto
 - Mis logros: niveles, insignias, retos del manual y calendario de práctica
@@ -45,7 +46,7 @@ index.html              Página única (navegación con #/ruta)
 css/styles.css          Estilos (contornos "dibujados a mano" con filtro SVG)
 css/fonts.css           Tipografías
 js/data.js              Acordes, círculos, escalas, historia
-js/content.js           Lecciones, retos, textos del manual y datos de la desarrolladora
+js/content.js           Lecciones, retos, rasgueos, textos del manual y datos de la desarrolladora
 js/art.js               Dibujos SVG: personajes, mascota, caricatura de la desarrolladora, diagramas, mástil
 js/audio.js             Sintetizador de guitarra
 js/app.js               Pantallas, juegos, afinador, metrónomo, logros
@@ -92,4 +93,6 @@ python -c "import qrcode; q = qrcode.QRCode(error_correction=qrcode.constants.ER
 
 ## Actualizar el sitio
 
-Después de cambiar archivos, sube el número de `VERSION` en `sw.js` (por ejemplo de `mpg-v2` a `mpg-v3`) para que los dispositivos descarguen la versión nueva. Luego `git commit` y `git push`.
+Después de cambiar archivos, sube el número de `VERSION` en `sw.js` (por ejemplo de `mpg-v3` a `mpg-v4`) para que los dispositivos descarguen la versión nueva. Luego `git commit` y `git push`.
+
+Para agregar o cambiar un rasgueo, edita la lista `strums` en `js/content.js`: cada paso es una corchea (1 y 2 y 3 y 4 y) y se escribe `d` abajo, `u` arriba, `b` bajo, `x` chasquido o `''` aire.

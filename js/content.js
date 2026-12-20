@@ -51,7 +51,8 @@
       blocks: [{ t: 'widget', kind: 'rhythm' },
                { t: 'p', text: 'Rasguea hacia abajo ↓ de la cuerda gruesa a la delgada, como acariciando a un gato. Hacia arriba ↑, de regreso y suavecito.' },
                { t: 'widget', kind: 'strumlevels' },
-               { t: 'tip', k: 'game', title: 'El tren', text: 'Rasguea como un tren: lento al salir, rápido en el camino y lento al llegar.' }] },
+               { t: 'tip', k: 'game', title: 'El tren', text: 'Rasguea como un tren: lento al salir, rápido en el camino y lento al llegar.' },
+               { t: 'link', href: '#/rasgueos', label: 'Más rasgueos', color: 'red' }] },
     { id: 'primeros', lvl: 1, title: 'Mis primeros acordes', sub: '¡Con un dedo ya suenas!', pose: 'guitar', shirt: 'red', pants: 'ink',
       text: ['Un acorde es tocar varias cuerdas a la vez. Con los acordes de un dedo solo rasgueas las 3 cuerdas delgadas (1, 2 y 3).',
              'Toca cada diagrama para oírlo.'],
@@ -114,7 +115,8 @@
              '↓ es rasgueo abajo, ↑ es arriba, B es solo el bajo y · es mano que se mueve sin tocar.'],
       blocks: [{ t: 'widget', kind: 'styles' },
                { t: 'tip', k: 'tip', title: 'Truco del péndulo', text: 'Tu mano derecha sube y baja SIEMPRE, como péndulo de reloj, aunque no toque. Así nunca pierdes el ritmo.' },
-               { t: 'tip', k: 'game', title: 'DJ de ritmos', text: 'Un adulto dice un estilo ("¡vals!", "¡rock!") y tú cambias el ritmo sin cambiar de acorde.' }] },
+               { t: 'tip', k: 'game', title: 'DJ de ritmos', text: 'Un adulto dice un estilo ("¡vals!", "¡rock!") y tú cambias el ritmo sin cambiar de acorde.' },
+               { t: 'link', href: '#/rasgueos/balada', label: 'Practica los rasgueos', color: 'red' }] },
     { id: 'arpegios', lvl: 2, title: 'Arpegios', sub: 'Como una cascada', pose: 'wave', shirt: 'yellow', hair: 'bob',
       text: ['En lugar de rasguear, pisas el acorde y tocas las cuerdas una por una.',
              'El pulgar (p) toca el bajo, e i, m, a tocan las cuerdas 3, 2 y 1.'],
@@ -154,7 +156,8 @@
                { t: 'widget', kind: 'riff' },
                { t: 'tip', k: 'rock', title: 'El ciclo de los 4 acordes', text: 'Muchísimas canciones usan Sol – Re – Mi menor – Do. Practica ese ciclo y ¡ya puedes acompañar un montón de canciones!' },
                { t: 'tip', k: 'rock', title: '¿Sabías que…?', text: 'Los acordes de poder Mi5, La5 y Re5 son los mismos que usan miles de bandas de rock. ¡Ya tocas como ellas!' },
-               { t: 'tip', k: 'game', title: 'Batalla de bandas', text: 'Formen dos "bandas": una toca el martillo y la otra el galope. Cambien cada 8 tiempos sin perder el ritmo.' }] },
+               { t: 'tip', k: 'game', title: 'Batalla de bandas', text: 'Formen dos "bandas": una toca el martillo y la otra el galope. Cambien cada 8 tiempos sin perder el ritmo.' },
+               { t: 'link', href: '#/rasgueos/rock', label: 'Practica el martillo', color: 'red' }] },
     { id: 'solos', lvl: 3, title: 'Escalas de rock y blues', sub: '¡Para inventar solos!', pose: 'celebrate', shirt: 'yellow', pants: 'ink',
       text: ['"Penta" significa 5 notas. La pentatónica es la escala más usada en el rock: es casi imposible que suene mal.',
              'Con la pista de abajo puedes inventar tu primer solo.'],
@@ -225,6 +228,42 @@
     { id: 'rock', name: 'Rock', pattern: '↓↓↓↓↓↓↓↓', count: '1y2y3y4y', like: '¡Concierto!', steps: ['d', 'd', 'd', 'd', 'd', 'd', 'd', 'd'], damp: true }
   ];
 
+  // Página de Rasgueos. Cada paso = 1 corchea: 1 y 2 y 3 y 4 y.
+  // d = abajo, u = arriba, b = solo el bajo, x = chasquido, '' = la mano pasa por el aire sin tocar.
+  // lvl: 1 = Para empezar, 2 = Con estilo, 3 = Para rockear. beats: 3 para el vals. damp: con palm mute. short: rasgueo cortito.
+  const strums = [
+    { id: 'marcha', lvl: 1, name: 'Marcha', like: 'un desfile', say: 'TA TA TA TA',
+      steps: ['d', '', 'd', '', 'd', '', 'd', ''],
+      tip: 'Un rasgueo hacia abajo en cada número, parejito, como soldadito que marcha.' },
+    { id: 'galope', lvl: 1, name: 'Galope', like: 'un caballito', say: 'TA TI-TI TA TI-TI',
+      steps: ['d', '', 'd', 'u', 'd', '', 'd', 'u'],
+      tip: 'Abajo en el 1. En el 2, abajo y arriba rapidito. ¡Como caballito que galopa!' },
+    { id: 'pendulo', lvl: 1, name: 'Péndulo', like: 'un reloj', say: '1 y 2 y 3 y 4 y',
+      steps: ['d', 'u', 'd', 'u', 'd', 'u', 'd', 'u'],
+      tip: 'Abajo en cada número y arriba en cada «y». Tu mano nunca se detiene, como el péndulo de un reloj.' },
+    { id: 'balada', lvl: 2, name: 'Balada / Pop', like: 'una canción de radio', say: '1 2 y y 4 y',
+      steps: ['d', '', 'd', 'u', '', 'u', 'd', 'u'],
+      tip: '¡El ritmo de mil canciones! En el 3 la mano baja por el aire sin tocar y de regreso sí toca.' },
+    { id: 'vals', lvl: 2, name: 'Vals / Ranchera', like: 'un baile de fiesta', say: 'BUM chas chas', beats: 3,
+      steps: ['b', '', 'd', '', 'd', ''],
+      tip: 'Se cuenta de 3 en 3. En el 1 toca solo la cuerda gruesa del acorde y luego dos rasgueos hacia abajo.' },
+    { id: 'folk', lvl: 2, name: 'Folk', like: 'una fogata', say: 'BUM chas-chas BUM chas-chas',
+      steps: ['b', '', 'd', 'u', 'b', '', 'd', 'u'],
+      tip: 'Bajo en el 1 y en el 3. Abajo y arriba en el 2 y en el 4.' },
+    { id: 'polka', lvl: 2, name: 'Polka / Corrido', like: 'una banda norteña', say: 'BUM chas BUM chas',
+      steps: ['b', '', 'd', '', 'b', '', 'd', ''],
+      tip: 'Bajo, rasgueo, bajo, rasgueo. Cuando te salga, ¡súbele a la velocidad!' },
+    { id: 'rock', lvl: 3, name: 'Rock', like: 'un concierto', say: 'chug chug chug chug', damp: true,
+      steps: ['d', 'd', 'd', 'd', 'd', 'd', 'd', 'd'],
+      tip: 'El martillo: solo hacia abajo, cortito y parejo. Apoya el canto de la mano sobre las cuerdas, junto al puente: ¡suena chug-chug!' },
+    { id: 'chasquido', lvl: 3, name: 'Chasquido', like: 'una batería', say: 'BUM ¡TAC! BUM-ba ¡TAC!',
+      steps: ['d', '', 'x', '', 'd', 'u', 'x', ''],
+      tip: 'En la ✕, deja caer la mano abierta sobre las cuerdas para apagarlas: ¡suena como tambor! La otra mano sigue pisando el acorde.' },
+    { id: 'reggae', lvl: 3, name: 'Reggae', like: 'un día de playa', say: '1 ¡y! 2 ¡y! 3 ¡y! 4 ¡y!', short: true,
+      steps: ['', 'u', '', 'u', '', 'u', '', 'u'],
+      tip: 'Cuenta los números en voz alta y rasguea hacia arriba solo en cada «y». Afloja tantito la mano izquierda después de cada rasgueo para que suene cortito.' }
+  ];
+
   const arpeggios = [
     { id: 'escalerita', name: 'Escalerita', fingers: 'p – i – m – a', lvl: '⭐', order: ['p', 3, 2, 1] },
     { id: 'ola', name: 'Ola', fingers: 'p – i – m – a – m – i', lvl: '⭐⭐', order: ['p', 3, 2, 1, 2, 3] },
@@ -276,5 +315,5 @@
     ]
   };
 
-  Object.assign(window.DATA, { lessons: L, levelNames, goals, styles, arpeggios, parents, capo, dev });
+  Object.assign(window.DATA, { lessons: L, levelNames, goals, styles, strums, arpeggios, parents, capo, dev });
 })();

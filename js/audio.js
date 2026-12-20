@@ -163,6 +163,23 @@ window.SND = (function () {
     s.connect(bp); bp.connect(g); g.connect(master);
     s.start(t);
   }
+  // Chasquido (✕ en los rasgueos): la mano apaga las cuerdas de golpe. Ruido corto + cuerdas muteadas.
+  let chuckBuf = null;
+  function chuck(frets, when) {
+    const c = ensure(); if (!c) return;
+    const t = Math.max(c.currentTime, when || c.currentTime);
+    if (!chuckBuf) {
+      chuckBuf = c.createBuffer(1, Math.floor(c.sampleRate * 0.09), c.sampleRate);
+      const d = chuckBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-(i / c.sampleRate) * 60);
+    }
+    const s = c.createBufferSource(); s.buffer = chuckBuf;
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1700; bp.Q.value = 0.9;
+    const g = c.createGain(); g.gain.value = 0.6;
+    s.connect(bp); bp.connect(g); g.connect(bus);
+    s.start(t);
+    strum(frets || [0, 0, 0, 0, 0, 0], { when: t, dir: 'down', damp: true, gap: 0.006, vel: 0.32, dur: 0.03 });
+  }
   // Sonidito de "¡bien!" y de "casi"
   function chime(ok) {
     const c = ensure(); if (!c) return;
@@ -182,7 +199,7 @@ window.SND = (function () {
   }
 
   return {
-    ensure, pluck, strum, click, clap, chime, mtof, OPEN,
+    ensure, pluck, strum, click, clap, chuck, chime, mtof, OPEN,
     now: () => (ensure() ? ctx.currentTime : 0),
     ctx: () => ensure(),
     setVolume, setMuted,
